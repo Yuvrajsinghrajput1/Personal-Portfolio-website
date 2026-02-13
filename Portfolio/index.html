@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DevPortfolio - Yuvraj Singh</title>
+<style>
+  /* General Reset and Setup */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a0033; /* dark purple default background */
+    color: #D6C7F5;
+    line-height: 1.6;
+  }
+header {
+  background-color: #0e0e23;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #2a8cff; /* Blue tone */
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  color: #d3caec;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+  color: #2a8cff;
+  outline: none;
+}
+
+/* Hamburger menu style */
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  color: #2a8cff;
+  cursor: pointer;
+}
+.hire-button {
+  background: linear-gradient(90deg, #1877f2, #0f5dc1);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.hire-button:hover {
+  background: linear-gradient(90deg, #0f5dc1, #1877f2);
+}
+
+/* Responsive Design */
+@media (max-width: 350px) {
+  .hire-button {
+    display: none; /* Hide hire button on mobile, can be added to nav if needed */
+  }
+}
+  .hire-button {
+    background: #1877f2;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .hire-button:hover {
+    background: #0f5dc1;
+  }
+  
+  /* Buttons in intro */
+  .btn-gradient {
+    background: linear-gradient(90deg, #7130b5, #f75377);
+    border-radius: 15px;
+    font-weight: 700;
+    color: white;
+    padding: 14px;
+    border: none;
+    width: 90%;
+    max-width: 350px;
+    margin: 8px auto 15px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: block;
+    box-shadow: 0 3px 8px rgba(230, 70, 115, 0.3);
+  }
+  .btn-gradient:hover {
+    opacity: 0.9;
+  }
+  .btn-outline {
+    border: 2px solid #b18be7;
+    color: #b18be7;
+    border-radius: 15px;
+    background: none;
+    padding: 14px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 90%;
+    max-width: 350px;
+    margin: 8px auto 15px;
+    cursor: pointer;
+  }
+  .btn-outline:hover {
+    background: rgba(177, 139, 231, 0.2);
+  }
+
+  /* Stats Section */
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0 20px;
+    color: white;
+    font-weight: 900;
+  }
+  .stat-item {
+    text-align: center;
+    border-right: 1px solid #5a1a7c;
+    padding: 0 10px;
+    flex: 1;
+  }
+  .stat-item:last-child {
+    border: none;
+  }
+  .stat-number {
+    font-size: 1.8rem;
+  }
+  .stat-label {
+    color: #b7a5d8;
+    font-weight: 500;
+    font-size: 0.85rem;
+  }
+
+  /* Profile Image */
+  .profile-img-wrapper {
+    text-align: center;
+    margin: 30px 0 20px;
+  }
+  .profile-img {
+    border-radius: 50px;
+    max-width: 200px;
+    box-shadow: 0 4px 20px rgba(57, 0, 85, 0.5);
+  }
+
+  /* Skill Tags and Sections */
+  .tag {
+    background: #d6c7f5;
+    padding: 6px 16px;
+    color: #5b3689;
+    font-weight: 700;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+  .tag svg {
+    margin-right: 8px;
+  }
+
+  /* Headings with gradient highlights */
+  h2, h3 {
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+  .highlight-purple-gradient {
+    background: linear-gradient(45deg, #aa61c6, #f65375);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Text blocks */
+  .text-block {
+    font-size: 1rem;
+    color: #cbc3e6;
+    margin-bottom: 20px;
+  }
+
+  /* Skill cards container */
+  .skill-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .card {
+    background: white;
+    border-radius: 15px;
+    color: black;
+    flex: 1 1 450px;
+    padding: 20px;
+    box-shadow: 0 6px 15px rgba(121,85,179,0.3);
+  }
+  .card img {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+  .card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+  }
+  .skills-bar {
+    margin-bottom: 10px;
+  }
+  .skills-bar-label {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .progress-container {
+    background: #ddd;
+    height: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 8px;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+  }
+  .react-bar {
+    background: linear-gradient(90deg, #5700ff, #f41775);
+  }
+  .js-bar {
+    background: linear-gradient(90deg, #f7be00, #ef7d00);
+  }
+  .html-bar {
+    background: linear-gradient(90deg, #25cb63, #0e4998);
+  }
+  .tailwind-bar {
+    background: linear-gradient(90deg, #3b82f6, #a37edd);
+  }
+  .node-bar {
+    background: linear-gradient(90deg, #16962a, #45d161);
+  }
+  .express-bar {
+    background: #333333;
+  }
+  .mongodb-bar {
+    background: linear-gradient(90deg, #2e7d32, #43a047);
+  }
+  .firebase-bar {
+    background: linear-gradient(90deg, #ff5501, #f75428);
+  }
+  .git-bar {
+    background: #222;
+  }
+  .rest-bar {
+    background: linear-gradient(90deg, #377dff, #6b7fff);
+  }
+  .responsive-bar {
+    background: linear-gradient(90deg, #f41775, #5d20f0);
+  }
+  .performance-bar {
+    background: linear-gradient(90deg, #19bb19, #1e7800);
+  }
+
+  /* Badge colored labels */
+  .badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-right: 6px;
+    margin-top: 6px;
+    color: black;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .badge.reactjs {
+    background: #bec9f3;
+  }
+  .badge.nodejs {
+    background: #bbf0bd;
+  }
+  .badge.mongodb {
+    background: #cebaf7;
+  }
+  .badge.tailwind {
+    background: #f9ed9b;
+  }
+
+  /* Section for services and features: list style with icons */
+  .feature-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 15px;
+  }
+  .feature-list li {
+    margin-bottom: 8px;
+    font-weight: 600;
+    position: relative;
+    padding-left: 28px;
+  }
+  .feature-list li::before {
+    content: '✔';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: #4caf50;
+  }
+  .feature-list .section-title {
+    margin-top: 25px;
+    font-weight: 900;
+    font-size: 1.15rem;
+  }
+
+  /* Contact Form */
+  form {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    color: black;
+  }
+  form label {
+    display: block;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+  form input, form select, form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    color: #333;
+  }
+  form textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  form button {
+    margin-top: 20px;
+    background: linear-gradient(90deg, #7130b5, #f75377);
+    color: white;
+    border: none;
+    padding: 16px 20px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    width: 100%;
+  }
+  form button:hover {
+    opacity: 0.9;
+  }
+
+  /* Footer */
+  footer {
+    background: #110033;
+    color: #bbb7e2;
+    font-size: 0.9rem;
+    padding: 20px 30px;
+     text-align: center;
+  }
+
+  footer .links {
+    margin-bottom: 12px;
+  }
+  footer .links a {
+    display: block;
+    margin-bottom: 4px;
+    color: #bbb7e2;
+  }
+  footer .copyright {
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  @media (max-width: 768px){
+     nav ul {
+    flex-direction: column;
+    background-color: #0e0e23;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    width: 200px;
+    border-left: 1px solid #2a8cff;
+    display: none;
+    padding: 1rem;
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-right: 50px;
+  }
+    .card{
+      width: 100%;
+      margin-left: 20px;
+    }
+    .card-header{
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .container{
+      margin-left: 20px;
+    }
+    .btn {
+      margin-bottom: 10px;
+      margin-left: 10px;
+    }
+    .tag{
+      margin-left: 2rem;
+      margin-top: 2rem;
+    }
+    .tag1{
+      margin-left: 2rem;
+      width: 100%;
+    }
+    .text-block{
+      margin-left: 2rem;
+      width: 100%;
+    }
+    .feature-list{
+      margin-left: 2rem;
+    }
+    .h2{
+      margin-left: 20px;
+    }
+    .h3{
+      margin-left: 2rem;
+    }
+    .h4{
+      width: 26rem;
+      margin-left: 2rem;
+    }
+    .footer{ 
+      background-color: #011133;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+      margin-left: 50px;
+   } 
+   header{
+    width: 28rem;
+   }
+  }
+  
+  /* Media Queries for responsiveness */
+  @media (max-width: 650px) {
+    .stats {
+      flex-direction: column;
+      color: white;
+    }
+    .stat-item {
+      border-bottom: 1px solid #5a1a7c;
+      border-right: none;
+      padding: 10px 0 15px;
+    }
+    .stat-item:last-child {
+      border-bottom: none;
+    }
+    .skill-cards {
+      flex-direction: column;
+    }
+    .card {
+      flex: 1 1 100%;
+    }
+  }
+
+   .card {
+      background: white;
+      border-radius: 12px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 15px rgba(37, 99, 235, 0.1);
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    .email-icon {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+    .github-icon {
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .linkedin-icon {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+    .available-icon {
+      background: #dcfce7;
+      color: #22c55e;
+    }
+    .card-header {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+    .content {
+      color: #4b5563;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .ready-to-start {
+      background: #dcfce7;
+      color: #16a34a;
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: inline-block;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    .flex-row {
+      display: flex;
+      align-items: center;
+    }
+
+     .container {
+      display: flex;
+      max-width: 1100px;
+      width: 100%;
+      gap: 40px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Left side content */
+    .content-left {
+      flex: 1 1 450px;
+      max-width: 450px;
+    }
+
+    .content-left h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .content-left h2 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .highlight-blue {
+      color: #00f3ff;
+    }
+
+    .content-left p {
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 35px;
+      color: #ccc;
+    }
+
+    /* Contact info */
+    .contact-info {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 30px;
+      color: #ccc;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .contact-info div label {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+      color: #fff;
+    }
+
+    /* Buttons */
+    button {
+      cursor: pointer;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 2px solid #00f3ff;
+      margin-right: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-download {
+      background-color: #00f3ff;
+      color: #210033;
+      border-color: #00f3ff;
+    }
+
+    .btn-download:hover {
+      background-color: transparent;
+      color: #00f3ff;
+    }
+
+    .btn-hire {
+      background-color: transparent;
+      color: #00f3ff;
+    }
+
+    .btn-hire:hover {
+      background-color: #00f3ff;
+      color: #210033;
+    }
+
+    /* Social icons container */
+    .social-icons {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      color: #00f3ff;
+      border: 2px solid #00f3ff;
+      border-radius: 8px;
+      font-size: 20px;
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background-color: #00f3ff;
+      color: #210033;
+    }
+
+    /* Right side image container */
+    .content-right {
+      flex: 1 1 450px;
+      max-width: 450px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Glowing shape behind the image */
+    .glow-shape {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      background-color: #00f3ff;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      filter: blur(50px);
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Profile image */
+    .profile-img {
+      position: relative;
+      max-width: 200px;
+      border-radius: 8px;
+      z-index: 2;
+      box-shadow: 0 0 25px 10px #00f3ff;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 350px) {
+      .container {
+        flex-direction: column-reverse;
+        align-items: center;
+      }
+
+      .content-left, .content-right {
+        max-width: 100%;
+        flex: 1 1 100%;
+        text-align: center;
+      }
+      
+      .contact-info {
+        justify-content: center;
+      }
+      
+      button {
+        margin: 10px 10px 0 10px;
+      }
+      
+      .social-icons {
+        justify-content: center;
+      }
+
+      .glow-shape {
+        width: 220px;
+        height: 220px;
+        filter: blur(40px);
+      }
+
+      .profile-img {
+        max-width: 220px;
+        box-shadow: 0 0 20px 7px #00f3ff;
+      }
+    }
+
+    html{
+      scroll-behavior: smooth;
+    }
+
+     footer {
+            background-color: #333;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links li {
+            display: inline;
+            margin: 0 15px;
+        }
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #f39c12;
+        } 
+         .social-links {
+            margin-top: 10px;
+        }
+        .social-links a {
+            margin: 0 10px;
+            color: #fff;
+            font-size: 20px;
+        }
+         .copyright {
+            margin-top: 15px;
+            font-size: 14px;
+        }  
+
+</style>
+ <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</head>
+<body>
+<header>
+    <div class="container">
+      <div class="logo">DevPortfolio</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    </div>
+  </header> 
+
+
+<section id="home">
+<main class="container">
+
+  <!-- INTRO SECTION -->
+<div class="container">
+    <div class="content-left">
+      <h1>Hi! I'm Yuvraj Singh</h1>
+      <h2>And I'm <span class="highlight-blue">Frontend Developer And Full Stack Developer</span></h2>
+
+      <p>Crafting exceptional user experiences with modern React js and building scalable full-stack solutions that drive business growth.</p>
+       
+       <a href="#projects"><button class="btn-outline">View Projects</button></a>
+      
+      <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number">1+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">React Js</div>
+        <div class="stat-label">Specialist</div>
+      </div>
+    </div>
+
+      <div class="contact-info">
+        <div>
+          <label>Email :</label>
+          <span>yuvrajsingh.dev9@gmail.com</span>
+        </div>
+      </div>
+
+      <button class="btn btn-download">Download CV</button>
+      <button class="btn btn-hire">Hire Me Now!</button>
+
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook" title="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="#" aria-label="Instagram" title="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" aria-label="Twitter" title="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="#" aria-label="Dribbble" title="Dribbble">
+          <i class="fab fa-dribbble"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="content-right">
+      <div class="glow-shape"></div>
+      <img
+        class="profile-img"
+        src="assest/img1/photo (5).png"
+        alt="Yuvraj Singh holding blue folder"
+        loading="lazy"
+      />
+    </div>
+  </div>
+  </section>
+
+  <section id="about">
+  <!-- BUILDING FUTURE SECTION -->
+  <section>
+    <div class="tag"><span>✔</span>Frontend-First Approach</div>
+    <h2 class="tag1">Building the Future with <span class="highlight-purple-gradient">React</span></h2>
+    <p class="text-block">I'm a passionate Full Stack Developer with a frontend-first mindset, specializing in creating exceptional user experiences with React.js. My approach combines modern development practices with scalable architecture to deliver web applications that not only look stunning but perform flawlessly.</p>
+    <p class="text-block">With over a year of hands-on experience, I've mastered the art of transforming complex business requirements into intuitive, responsive interfaces while building robust backend systems that power them seamlessly.</p>
+
+    <ul class="feature-list">
+      <li><strong>User-Centric Design</strong>: Every interface I build prioritizes user experience and accessibility</li>
+      <li><strong>Scalable Architecture</strong>: Building applications that grow with your business needs</li>
+      <li><strong>Modern Tech Stack</strong>: Leveraging the latest technologies for optimal performance</li>
+    </ul>
+  </section>
+  </section>
+
+  <!-- SKILLS SECTION -->
+   <section id="skills">
+  <section>
+    <div class="tag">★ Technical Expertise</div>
+    <h2 class="h2">Skills & <span class="highlight-purple-gradient">Technologies</span></h2>
+    <p class="text-block">Specialized in modern frontend development with React.js, backed by full-stack capabilities to deliver complete web solutions.</p>
+
+    <div class="skill-cards">
+      <!-- Frontend Development Card -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=60" alt="Frontend Development" />
+        <h3>Frontend Development</h3>
+        <p>Specialized in creating exceptional user interfaces with modern React.js and cutting-edge frontend technologies.</p>
+        <div class="skills-bar">
+          <div class="skills-bar-label">React.js</div>
+          <div class="progress-container"><div class="progress-bar react-bar" style="width: 95%;"></div></div>
+        </div>
+        <div class="skills-bar">
+          <div class="skills-bar-label">JavaScript ES6+</div>
+          <div class="progress-container"><div class="progress-bar js-bar" style="width: 90%;"></div></div>
+        </div>
+        <div class="skills-bar">
+          <div class="skills-bar-label">HTML5 & CSS3</div>
+          <div class="progress-container"><div class="progress-bar html-bar" style="width: 95%;"></div></div>
+        </div>
+        <div class="skills-bar">
+          <div class="skills-bar-label">Tailwind CSS</div>
+          <div class="progress-container"><div class="progress-bar tailwind-bar" style="width: 88%;"></div></div>
+        </div>
+      </article>
+
+      <!-- Backend Development Card -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=60" alt="Backend Development" />
+        <h3>Backend Development</h3>
+        <p>Building robust server-side applications and APIs that power seamless frontend experiences.</p>
+        <div class="skills-bar">
+          <div class="skills-bar-label">Node.js</div>
+          <div class="progress-container"><div class="progress-bar node-bar" style="width: 85%;"></div></div>
+        </div>
+        <div class="skills-bar">
+          <div class="skills-bar-label">Express.js</div>
+          <div class="progress-container"><div class="progress-bar express-bar" style="width: 82%;"></div></div>
+        </div>
+        <div class="skills-bar">
+          <div class="skills-bar-label">MongoDB</div>
+          <div class="progress-container"><div class="progress-bar mongodb-bar" style="width: 80%;"></div></div>
+        </div>
+        <div class="skills-bar">
+          <div class="skills-bar-label">Firebase</div>
+          <div class="progress-container"><div class="progress-bar firebase-bar" style="width: 78%;"></div></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="skill-cards">
+      <!-- Tools & Workflow Card -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=60" alt="Tools & Workflow" />
+        <h3>Tools & Workflow</h3>
+        <p>Proficient with modern development tools and best practices for efficient, collaborative development.</p>
+        <div class="skills-bar">
+          <div class="skills-bar-label">Git & GitHub</div>
+          <div class="progress-container"><div class="progress-bar git-bar" style="width: 92%;"></div></div>
+        </div>
+        <div class="skills-bar">
+          <div class="skills-bar-label">REST APIs</div>
+          <div class="progress-container"><div class="progress-bar rest-bar" style="width: 88%;"></div></div>
+        </div>
+        <div class="skills-bar">
+          <div class="skills-bar-label">Responsive Design</div>
+          <div class="progress-container"><div class="progress-bar responsive-bar" style="width: 95%;"></div></div>
+        </div>
+        <div class="skills-bar">
+          <div class="skills-bar-label">Performance Optimization</div>
+          <div class="progress-container"><div class="progress-bar performance-bar" style="width: 85%;"></div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  </section>
+
+  <!-- Featured Projects -->
+   
+  <section>
+    <section id="projects">
+    <h2 class="h3">Featured Projects</h2>
+
+    <article class="card" style="background: linear-gradient(135deg, #72e6dc, #e9fcf0); color: black;">
+      <img src="assest/img2/Screenshot 2026-02-09 033403.png" alt="Karzone luxury website" />
+      <h3>Karzone luxury</h3>
+      <p>A modern car rental web application with car booking, car details, login/signup authentication, and WhatsApp booking confirmation. The system calculates day-wise booking and total cost automatically and sends complete booking details via WhatsApp. Fully responsive with a clean and professional UI with Reactjs.</p>
+      <div>
+        <span class="badge reactjs">React.js</span>
+        <span class="badge nodejs">Node.js</span>
+        <span class="badge mongodb">MongoDB</span>
+        <span class="badge tailwind">Tailwind CSS</span>
+      </div>
+      <div style="margin-top: 10px;">
+        <a href="https://karzone-luxury-website.netlify.app/"><button class="btn-gradient" style="width: auto; padding: 8px 16px; font-size: 0.9rem; margin-right: 8px;">Live Demo</button></a>
+        <button class="btn-outline" style="width: auto; padding: 8px 16px; font-size: 0.9rem;">GitHub</button>
+      </div>
+    </article>
+
+     <article class="card" style="background: linear-gradient(135deg, #72e6dc, #e9fcf0); color: black;">
+      <img src="assest/img5/Screenshot 2026-02-10 031709.png" alt="Coffee Shop website" />
+      <h3>Coffee Shop</h3>
+      <p>Developed a responsive coffee shop website with product pricing, multiple coffee flavors, and an order flow using modern web technologies with Reactjs.</p>
+      <div>
+        <span class="badge reactjs">React.js</span>
+        <span class="badge tailwind">Tailwind CSS</span>
+      </div>
+      <div style="margin-top: 10px;">
+        <a href="https://cosmic-halva-1cdf17.netlify.app/"><button class="btn-gradient" style="width: auto; padding: 8px 16px; font-size: 0.9rem; margin-right: 8px;">Live Demo</button></a>
+        <button class="btn-outline" style="width: auto; padding: 8px 16px; font-size: 0.9rem;">GitHub</button>
+      </div>
+    </article>
+</section>
+
+    <article class="card" style="background: linear-gradient(135deg, #ccf4ff, #dceeff); color: black; margin-top: 20px;">
+      <img src="assest/img3/images - 2025-12-23T124611.150.jpeg" alt="API Integration" />
+      <h3>API Integration</h3>
+      <p>Seamless integration of third-party APIs and custom API development to connect your applications with external services and enhance functionality.</p>
+      <ul class="feature-list" style="color: black;">
+        <li>REST API Development</li>
+        <li>Third-party Service Integration</li>
+        <li>Payment Gateway Integration</li>
+        <li>API Documentation</li>
+      </ul>
+      <p><strong>Starting at $500</strong><br/>Per integration</p>
+    </article>
+
+    <article class="card" style="background: linear-gradient(135deg, #dff0f4, #a8d8df); color: black; margin-top: 20px;">
+      <h3>Professional Experience</h3>
+      <p>1+ years of hands-on development experience building scalable React applications</p>
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=60" alt="Work Setup" />
+      <p style="margin-top: 15px;">
+        Specialized in building responsive, user-centric web applications with React.js and modern frontend technologies. Delivered 15+ successful projects ranging from ecommerce to SaaS platforms.
+      </p>
+      <div class="feature-list" style="color: black;">
+        <li>Built 15+ React applications with 99% client satisfaction</li>
+        <li>Improved application performance by 40% through optimization</li>
+        <li>Implemented responsive designs for mobile-first approach</li>
+        <li>Integrated 20+ REST APIs and third-party services</li>
+      </div>
+      <h4 style="margin-top: 15px;">Technical Focus</h4>
+      <ul class="feature-list" style="color: black;">
+        <li>Component-based React.js architecture</li>
+        <li>Modern JavaScript ES6+ features</li>
+        <li>Full stack development with Node.js</li>
+        <li>Database design with MongoDB & Firebase</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- Services Offered -->
+   <section id="services">
+  <section style="margin-top: 40px;">
+    <h2 class="h3">Services I Offer</h2>
+    <p class="tag1">Comprehensive development solutions focused on React.js and modern web technologies</p>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=60" alt="Frontend Development Illustration" />
+      <h3>Frontend Development</h3>
+      <p>Specialized in building responsive, interactive user interfaces with React.js, focusing on performance, accessibility, and exceptional user experience across all devices.</p>
+    </article>
+
+    <article class="card" style="margin-top: 15px;">
+      <img src="assest/img4/images - 2025-12-23T124646.669.jpeg" alt="Full Stack Development" />
+      <h3>Full Stack Development</h3>
+      <p>Complete web application development from frontend to backend, including database design, API development, and deployment. Perfect for comprehensive business solutions.</p>
+      <ul class="feature-list" style="color: black;">
+        <li>React.js + Node.js Development</li>
+        <li>Database Design & Integration</li>
+        <li>Authentication & Security</li>
+        <li>Deployment & Maintenance</li>
+      </ul>
+      <p><strong>Starting at $1,500</strong> per project</p>
+    </article>
+
+    <article class="card" style="margin-top: 15px;">
+      <img src="assest/img3/images - 2025-12-23T124611.150.jpeg" alt="">
+      <h3>API Integration</h3>
+      <p>Seamless integration of third-party APIs and custom API development to connect your applications with external services and enhance functionality.</p>
+      <ul class="feature-list" style="color: black;">
+        <li>REST API Development</li>
+        <li>Third-party Service Integration</li>
+        <li>Payment Gateway Integration</li>
+        <li>API Documentation</li>
+      </ul>
+      <p><strong>Starting at $500</strong> per integration</p>
+    </article>
+  </section>
+</section>
+
+<section id="contact">
+  <!-- Contact Me Section -->
+  <section style="margin-top: 40px;">
+    <h2 class="h3">Let's Build Something Amazing Together</h2>
+    <p class="h3">Ready to bring your ideas to life with cutting-edge React.js and full-stack development? Let's connect and discuss your next project.</p>
+
+    <div class="card">
+    <div class="flex-row card-header">
+      <div class="card-icon email-icon">
+        <!-- Email icon SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <span>Email</span>
+    </div>
+    <p class="content">yuvrajsingh.dev9@gmail.com</p>
+    <a href="mailto:yuvrajsingh.dev9@gmail.com" target="_blank" rel="noopener noreferrer">Send Email &#x2197;</a>
+  </div>
+
+  <div class="card">
+    <div class="flex-row card-header">
+      <div class="card-icon github-icon">
+        <!-- GitHub icon SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#374151" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.31-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </div>
+      <span>GitHub</span>
+    </div>
+    <p class="content">View my code & projects</p>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer">Visit Profile &#x2197;</a>
+  </div>
+
+  <div class="card">
+    <div class="flex-row card-header">
+      <div class="card-icon linkedin-icon">
+        <!-- LinkedIn icon SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#2563eb" viewBox="0 0 24 24"><path d="M19 0h-14c-2.762 0-5 2.238-5 5v14c0 2.762 2.238 5 5 5h14c2.762 0 5-2.238 5-5v-14c0-2.762-2.238-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.2c-.966 0-1.5-.654-1.5-1.3 0-.67.552-1.3 1.463-1.3s1.5.63 1.5 1.3c0 .646-.534 1.3-1.463 1.3zm13.5 10.2h-3v-4.934c0-1.265-.451-2.132-1.577-2.132-.858 0-1.369.577-1.596 1.134-.081.197-.101.473-.101.75v5.182h-3v-9h3v1.324c.398-.61 1.119-1.478 2.726-1.478 1.988 0 3.484 1.298 3.484 4.083v4.071z"/></svg>
+      </div>
+      <span>LinkedIn</span>
+    </div>
+    <p class="content">Let's connect professionally</p>
+    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">Connect &#x2197;</a>
+  </div>
+
+  <div class="card">
+    <div class="flex-row card-header">
+      <div class="card-icon available-icon">
+        <!-- Check icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#22c55e" viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5 1.4-1.4L9 13.4l7.1-7.1 1.4 1.4L9 16.2z"/></svg>
+      </div>
+      <span>Available</span>
+    </div>
+    <p class="content">Open for new opportunities</p>
+    <div class="ready-to-start">Ready to Start</div>
+  </div>
+
+    <form class="h4">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" placeholder="Your full name" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="your.email@company.com" required />
+
+      <label for="company">Company (Optional)</label>
+      <input type="text" id="company" placeholder="Your company name" />
+
+      <label for="projectType">Project Type</label>
+      <select id="projectType" required>
+        <option value="">Select project type</option>
+        <option>Frontend Development</option>
+        <option>Full Stack Development</option>
+        <option>API Integration</option>
+        <option>Consultation</option>
+      </select>
+
+      <label for="message">Message</label>
+      <textarea id="message" placeholder="Tell me about your project requirements, timeline, and how I can help you achieve your goals..."></textarea>
+
+      <button type="submit">Send Message & Let's Connect</button>
+    </form>
+  </section>
+</section>
+
+</main>
+  
+    <!-- Your main content here -->
+
+    <footer class="footer">
+        <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skill">Skill</a></li>
+            <li><a href="#projects">Project</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="social-links">
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="LinkedIn">💼</a>
+            <a href="#" title="GitHub">🐙</a>
+        </div>
+         <p class="copyright">
+    &copy; 2024 DevPortfolio. All rights reserved. Built with React.js and modern web technologies.
+  </p>
+    </footer>
+
+    <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
